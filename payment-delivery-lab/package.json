@@ -1,0 +1,22 @@
+{
+  "name": "shiptocash-payment-delivery-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "astro build",
+    "start": "node scripts/serve.mjs",
+    "verify": "node scripts/verify.mjs",
+    "demo": "node scripts/demo.mjs",
+    "link": "node scripts/mint-link.mjs",
+    "send": "node scripts/send-fixture.mjs",
+    "evidence:capture": "node scripts/capture-evidence.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.4",
+    "@astrojs/node": "11.1.9"
+  }
+}

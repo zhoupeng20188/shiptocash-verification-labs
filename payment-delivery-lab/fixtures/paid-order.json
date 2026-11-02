@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "event_name": "order_created"
+  },
+  "data": {
+    "type": "orders",
+    "id": "73001",
+    "attributes": {
+      "store_id": 41001,
+      "status": "paid",
+      "refunded": false,
+      "refunded_amount": 0,
+      "test_mode": false,
+      "updated_at": "2026-01-01T00:00:00.000Z",
+      "first_order_item": {
+        "product_id": 52001
+      }
+    }
+  }
+}

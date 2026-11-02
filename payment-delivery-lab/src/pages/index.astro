@@ -1,0 +1,13 @@
+---
+export const prerender = true;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>ShipToCash Payment &amp; Delivery Lab</title></head>
+<body><main>
+<h1>Payment &amp; Delivery Verification Lab</h1>
+<p>A local, synthetic Astro teaching fixture. No real payments, customer accounts, or provider API calls.</p>
+<p>Run <code>npm run verify</code> from the lab directory to build the application and exercise the actual HTTP endpoints.</p>
+<p>The webhook route is <code>POST /api/webhook</code>. Download links come from the local operator CLI, never from a public order-ID lookup.</p>
+<p>Two separate keys protect webhook signatures and short-lived download tokens. SQLite stores the authorization decision. Refunding the synthetic order revokes subsequent downloads.</p>
+<p>See the repository README and evidence for commands, observed results, and limitations. Do not expose this teaching application to the public internet.</p>
+</main><style>body{font:18px/1.7 system-ui,sans-serif;margin:3rem auto;padding:0 1rem;max-width:46rem;color:#17212b}code{background:#eef2f5;padding:.15rem .3rem;border-radius:.2rem}h1{line-height:1.2}</style></body></html>

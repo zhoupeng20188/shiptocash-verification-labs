@@ -1,0 +1,1 @@
+PUBLIC CANARY ONLY. This is not a paid product. A permanent public URL is not protected by an expiring redirect token.

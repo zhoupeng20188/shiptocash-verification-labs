@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-02T02:23:40.525Z",
+  "scope": "Synthetic local fixtures through built Astro Node HTTP endpoints; no provider API or real payments",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "darwin",
+    "arch": "arm64",
+    "packages": {
+      "astro": "7.4.4",
+      "@astrojs/node": "11.1.9"
+    }
+  },
+  "sourceDigest": "bb2bf32fabbfb624f2c3f498af80b620bb44bd183f4dd97e9aca8fdb766ec127",
+  "sourceManifest": [
+    {
+      "path": "astro.config.mjs",
+      "sha256": "25b1b942ce68f054c4876f63430d8ed339a57cffa467a4cf011967dc4a44f9e6"
+    },
+    {
+      "path": "fixtures/paid-order.json",
+      "sha256": "2f518754027b116dad961d8ea04a965734ac3130c5e58b5b4ccb1d4e622844b1"
+    },
+    {
+      "path": "fixtures/refunded-order.json",
+      "sha256": "fc75000cc03d7bace323ea0e19ce4b6b891e5b4fdd2a2c027bf6de8442ec8e76"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "372e04d7e449f300004b1b30f231e55404a28ebf420c76ecf7461aade80991dd"
+    },
+    {
+      "path": "package.json",
+      "sha256": "f7d9023e5dd93b69d2e6a3cbfb3e46663cd12b0e0b518854e263340ddf1569d4"
+    },
+    {
+      "path": "private/starter-kit.zip",
+      "sha256": "b571244ceadd86693a2aa7328fac4dba3b1b48a897d0bad1fc6d85926c88f63c"
+    },
+    {
+      "path": "public/public-canary.txt",
+      "sha256": "8d14cae640d71faddfa2e25e3cddce40061410bb0eb9c16c491abab78ec8e7b3"
+    },
+    {
+      "path": "scripts/capture-evidence.mjs",
+      "sha256": "54bf74c9282fc2bfdf759826f3047d83fc0b43b4a3f2566b2fb0c6ff1579f375"
+    },
+    {
+      "path": "scripts/demo.mjs",
+      "sha256": "8bbc8b1b53fefea384860a03c7c71461070c442c2531c69b40540796ea920b8d"
+    },
+    {
+      "path": "scripts/harness.mjs",
+      "sha256": "243c4779721e95afda3b413172189739d5b0d8252280cf680431440779afed2e"
+    },
+    {
+      "path": "scripts/mint-link.mjs",
+      "sha256": "ca86863984d36e086fa7c79b7739dceb4adb701d5319f9df825dab7dac65f61c"
+    },
+    {
+      "path": "scripts/send-fixture.mjs",
+      "sha256": "53090643cf6708213f963f6ea47d5bc4ef00639c5b1f52013b5c51cb8062e552"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "sha256": "2ff090cb892f404675cae8d8066b5f74f577ba319e58c48e7fae22385797c62a"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "sha256": "4c98108ed90e0497dd356297c076f2df54ad7ee7cfcd61b83044a94c58bb48f7"
+    },
+    {
+      "path": "src/lib/config.mjs",
+      "sha256": "ac401c69043f84182477439f69c7ce398bccd0643355e5a9a2af665d34a55d2a"
+    },
+    {
+      "path": "src/lib/downloads.mjs",
+      "sha256": "21f40b1048c8c49839b331a7ce937ba355182bdc139f75d00fe2013255a23c7f"
+    },
+    {
+      "path": "src/lib/orders.mjs",
+      "sha256": "3ded7f6222b75ea88cc87a8e351900c97529df008eb145576e709ec979cb2e8b"
+    },
+    {
+      "path": "src/lib/signatures.mjs",
+      "sha256": "2b76f1bf5cf48c3b0c5c1053ac468d28d02d7f7066ba6de0bfe3a775a72c31a1"
+    },
+    {
+      "path": "src/lib/webhook.mjs",
+      "sha256": "af717336bbfa6c200493809bb21320227290ad8f702e1bb78694079f8391c486"
+    },
+    {
+      "path": "src/pages/api/broken-download.js",
+      "sha256": "9da60fb945b06f2a5902648b30e465679c8357c56f191baa9219d4e92b3a24c3"
+    },
+    {
+      "path": "src/pages/api/webhook.js",
+      "sha256": "574e21f06e3281ed58b550e1daf26ba67f65606d83fa65b47bfcd609fdd8de26"
+    },
+    {
+      "path": "src/pages/download/[asset].js",
+      "sha256": "014f8148ef813dcb74e2148daf0bef2069e051b81b230e284ab7199b6e0fcf8d"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "sha256": "a79429e3ce93bddd596f9a7744945e9f2ff342a699fa7c6ba78a0c0785c44555"
+    }
+  ],
+  "totalChecks": 45,
+  "passed": 45,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "missing-signature",
+      "passed": true,
+      "observed": {
+        "status": 401,
+        "error": "invalid_signature",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "malformed-signature",
+      "passed": true,
+      "observed": {
+        "status": 401,
+        "error": "invalid_signature",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "wrong-key",
+      "passed": true,
+      "observed": {
+        "status": 401,
+        "error": "invalid_signature",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "changed-raw-body",
+      "passed": true,
+      "observed": {
+        "status": 401,
+        "error": "invalid_signature",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "signed-invalid-json",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "oversized-body",
+      "passed": true,
+      "observed": {
+        "status": 413,
+        "error": "body_too_large",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "wrong-store",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "wrong-product",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "unpaid-order",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "missing-mode",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "non-boolean-mode",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "invalid-time",
+      "passed": true,
+      "observed": {
+        "status": 422,
+        "error": "invalid_order",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "test-order-no-production-grant",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "ignored_test_mode",
+        "orders": 0,
+        "paid": 0,
+        "events": 0
+      }
+    },
+    {
+      "id": "unsupported-event-no-grant",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "ignored_unsupported_event"
+      }
+    },
+    {
+      "id": "paid-order-grants-after-commit",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "granted",
+        "orders": 1,
+        "paid": 1,
+        "events": 1
+      }
+    },
+    {
+      "id": "exact-retry-idempotent",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "duplicate",
+        "orders": 1,
+        "paid": 1,
+        "events": 1
+      }
+    },
+    {
+      "id": "reserialized-event-no-second-grant",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "ignored_stale",
+        "orders": 1,
+        "paid": 1,
+        "events": 2
+      }
+    },
+    {
+      "id": "eight-concurrent-deliveries",
+      "passed": true,
+      "observed": {
+        "granted": 1,
+        "duplicates": 7,
+        "paid": 2
+      }
+    },
+    {
+      "id": "older-paid-snapshot-ignored",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "ignored_stale"
+      }
+    },
+    {
+      "id": "restart-retains-grants-and-deduplication",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "duplicate",
+        "orders": 2,
+        "paid": 2,
+        "events": 4
+      }
+    },
+    {
+      "id": "private-download-exact-bytes",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "bytes": 197,
+        "sha256": "b571244ceadd86693a2aa7328fac4dba3b1b48a897d0bad1fc6d85926c88f63c",
+        "redirect": false,
+        "cache": "private, no-store"
+      }
+    },
+    {
+      "id": "valid-bearer-link-is-reusable",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "singleUse": false
+      }
+    },
+    {
+      "id": "private-origin-not-public",
+      "passed": true,
+      "observed": {
+        "status": 404
+      }
+    },
+    {
+      "id": "success-flag-grants-nothing",
+      "passed": true,
+      "observed": {
+        "status": 400
+      }
+    },
+    {
+      "id": "operator-cannot-mint-unpaid-order",
+      "passed": true,
+      "observed": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "changed-order-invalidates-link",
+      "passed": true,
+      "observed": {
+        "status": 401
+      }
+    },
+    {
+      "id": "changed-expiry-invalidates-link",
+      "passed": true,
+      "observed": {
+        "status": 401
+      }
+    },
+    {
+      "id": "changed-resource-rejected",
+      "passed": true,
+      "observed": {
+        "status": 403
+      }
+    },
+    {
+      "id": "duplicate-parameters-rejected",
+      "passed": true,
+      "observed": {
+        "status": 400
+      }
+    },
+    {
+      "id": "non-integer-expiry-rejected",
+      "passed": true,
+      "observed": {
+        "status": 400
+      }
+    },
+    {
+      "id": "empty-expiry-rejected",
+      "passed": true,
+      "observed": {
+        "status": 400
+      }
+    },
+    {
+      "id": "signed-expired-link-rejected",
+      "passed": true,
+      "observed": {
+        "status": 410
+      }
+    },
+    {
+      "id": "future-issuance-rejected",
+      "passed": true,
+      "observed": {
+        "status": 400
+      }
+    },
+    {
+      "id": "excessive-lifetime-rejected",
+      "passed": true,
+      "observed": {
+        "status": 400
+      }
+    },
+    {
+      "id": "public-redirect-survives-token-expiry",
+      "passed": true,
+      "observed": {
+        "initialRedirect": 302,
+        "expiredGate": 410,
+        "publicDestination": 200,
+        "privateDataUsed": false
+      }
+    },
+    {
+      "id": "refund-revokes-unexpired-link",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "revoked",
+        "downloadStatus": 403
+      }
+    },
+    {
+      "id": "paid-replay-cannot-resurrect-refund",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "ignored_revoked",
+        "downloadStatus": 403
+      }
+    },
+    {
+      "id": "refund-before-create-tombstone",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "ignored_revoked",
+        "revoked": 2
+      }
+    },
+    {
+      "id": "unavailable-database-not-acknowledged",
+      "passed": true,
+      "observed": {
+        "status": 503,
+        "error": "persistence_failed"
+      }
+    },
+    {
+      "id": "broken-demo-disabled-by-default",
+      "passed": true,
+      "observed": {
+        "status": 404
+      }
+    },
+    {
+      "id": "retry-after-storage-recovery",
+      "passed": true,
+      "observed": {
+        "status": 200,
+        "outcome": "granted"
+      }
+    },
+    {
+      "id": "missing-private-object-fails-closed",
+      "passed": true,
+      "observed": {
+        "status": 503
+      }
+    },
+    {
+      "id": "restart-preserves-revocation-and-private-access",
+      "passed": true,
+      "observed": {
+        "paidOrder": 200,
+        "revokedOrder": 403,
+        "orders": 3,
+        "paid": 1,
+        "events": 8
+      }
+    },
+    {
+      "id": "private-artifact-and-keys-absent-from-static-output",
+      "passed": true,
+      "observed": {
+        "filesScanned": 2,
+        "secretMatches": 0,
+        "privateZipCopies": 0
+      }
+    },
+    {
+      "id": "non-loopback-startup-refused",
+      "passed": true,
+      "observed": {
+        "exitCode": 1
+      }
+    }
+  ]
+}
