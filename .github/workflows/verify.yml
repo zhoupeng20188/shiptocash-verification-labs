@@ -1,0 +1,26 @@
+name: Verify payment and delivery lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: payment-delivery-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: payment-delivery-lab/package-lock.json
+      - run: npm ci
+      - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-verification-evidence
+          path: payment-delivery-lab/runs/
+          if-no-files-found: ignore

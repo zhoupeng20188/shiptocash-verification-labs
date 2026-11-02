@@ -4,7 +4,7 @@ Approved scope: the two cases discussed in the ShipToCash chat—Astro webhook v
 
 ## Architecture
 
-One Astro 5 static-output application with the Node standalone adapter and explicit on-demand endpoints. A webhook authenticates raw bytes using HMAC-SHA256, validates the single-product synthetic order schema and production-mode boundary, and applies an idempotent SQLite transaction. Order revocation is terminal in this bounded example; older or repeated paid events cannot restore a refunded order. A signed download binds an order, a fixed asset, issuance time and expiry to a separate key and checks the durable order on every request. Private bytes are served directly, never redirected to a public origin.
+One Astro 7 static-output application with the Node standalone adapter and explicit on-demand endpoints. A webhook authenticates raw bytes using HMAC-SHA256, validates the single-product synthetic order schema and production-mode boundary, and applies an idempotent SQLite transaction. Order revocation is terminal in this bounded example; older or repeated paid events cannot restore a refunded order. A signed download binds an order, a fixed asset, issuance time and expiry to a separate key and checks the durable order on every request. Private bytes are served directly, never redirected to a public origin.
 
 A local CLI issues links after checking the local database. There is no unauthenticated HTTP mint-link endpoint. The CLI is an operator fixture, not buyer authentication. Both keys are explicitly non-secret loopback teaching credentials; startup refuses non-loopback binding and verification only uses temporary directories.
 
@@ -23,3 +23,5 @@ Evidence records UTC time, Node/package versions, source digest, named checks an
 ## Delivery
 
 Create the public lab repository after local verification succeeds. Keep website changes local pending its separate push confirmation. Link articles to an immutable lab commit and include a compact measured results table. GitHub Actions is a separate result and must not be described as green until checked.
+
+Dependency resolution: use Astro 7.4.4 / Node adapter 11.1.9 and Node 22.23.4, with built-in node:sqlite. The website stays on its own pinned dependency family; evidence only claims the lab versions. This avoids publishing a new lab on known unpatched old framework dependencies and removes native-addon ABI differences.
