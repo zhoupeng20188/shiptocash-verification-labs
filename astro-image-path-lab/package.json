@@ -1,0 +1,17 @@
+{
+  "name": "shiptocash-astro-image-path-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "astro build",
+    "verify": "node scripts/verify.mjs",
+    "evidence:capture": "node scripts/capture-evidence.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  }
+}

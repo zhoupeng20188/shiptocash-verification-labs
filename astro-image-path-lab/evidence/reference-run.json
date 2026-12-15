@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T12:49:29.211Z",
+  "scope": "Two local static Astro builds; no deploy to Vercel or Cloudflare",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "darwin",
+    "arch": "x64",
+    "astro": "5.18.2",
+    "sharp": "0.34.5"
+  },
+  "sourceManifest": [
+    {
+      "path": "astro.config.mjs",
+      "sha256": "e760d6b9037ea433835aacb7a1c6a129ef6ed531a1809537d9f652f11371f569"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "sha256": "3dec93a66761291c91cf42191f0b7c8c157192f20851eafeb71f940450b6d47c"
+    },
+    {
+      "path": "src/assets/sample.jpg",
+      "sha256": "9f8e7e28958558ee5952e296a2b6954efe02a5655baa75057bcd42e103359cd8"
+    },
+    {
+      "path": "public/public-sample.jpg",
+      "sha256": "df26e83e6763f4cc170a8c2ac5a8a16cbb1ec4a38765ca2c8d3be76b6ed05153"
+    }
+  ],
+  "observed": {
+    "baseRoot": {
+      "image": "/_astro/sample.BuxhAcim_Z1RLTbv.webp",
+      "og": "/_astro/sample.BuxhAcim_Z1RLTbv.webp",
+      "publicAsset": "/public-sample.jpg",
+      "hashedFile": "sample.BuxhAcim_Z1RLTbv.webp"
+    },
+    "baseSubpath": {
+      "image": "/blog/_astro/sample.BuxhAcim_24jMWG.webp",
+      "og": "/blog/_astro/sample.BuxhAcim_24jMWG.webp",
+      "publicAsset": "/public-sample.jpg",
+      "hashedFile": "sample.BuxhAcim_24jMWG.webp"
+    }
+  },
+  "checks": [
+    {
+      "name": "root: <Image> emits hashed webp under /_astro/",
+      "pass": true,
+      "detail": "/_astro/sample.BuxhAcim_Z1RLTbv.webp"
+    },
+    {
+      "name": "root: og:image matches <Image> src",
+      "pass": true,
+      "detail": "/_astro/sample.BuxhAcim_Z1RLTbv.webp vs /_astro/sample.BuxhAcim_Z1RLTbv.webp"
+    },
+    {
+      "name": "root: public asset emitted verbatim",
+      "pass": true,
+      "detail": "/public-sample.jpg"
+    },
+    {
+      "name": "root: hashed file exists on disk",
+      "pass": true,
+      "detail": "sample.BuxhAcim_Z1RLTbv.webp"
+    },
+    {
+      "name": "subpath: <Image> auto-prepends base",
+      "pass": true,
+      "detail": "/blog/_astro/sample.BuxhAcim_24jMWG.webp"
+    },
+    {
+      "name": "subpath: og:image auto-prepends base",
+      "pass": true,
+      "detail": "/blog/_astro/sample.BuxhAcim_24jMWG.webp"
+    },
+    {
+      "name": "subpath: public string keeps literal path (NO base prefix)",
+      "pass": true,
+      "detail": "/public-sample.jpg"
+    },
+    {
+      "name": "subpath: hash differs from root build",
+      "pass": true,
+      "detail": "/_astro/sample.BuxhAcim_Z1RLTbv.webp vs /blog/_astro/sample.BuxhAcim_24jMWG.webp"
+    }
+  ],
+  "allPassed": true
+}

@@ -1,0 +1,21 @@
+---
+import { getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
+import localImport from '../assets/sample.jpg';
+
+// A) raw import -> <Image> component (hashed, optimized into /_astro/)
+// B) getImage().src emitted into an og:image-style meta
+// C) public/ asset referenced by absolute string path (NOT transformed)
+const optimized = await getImage({ src: localImport, width: 256 });
+---
+
+<html>
+<head><title>Image Lab</title>
+<meta property="og:image" content={optimized.src} />
+</head>
+<body>
+  <h1>Image Lab</h1>
+  <Image src={localImport} alt="raw import" width={256} />
+  <img src="/public-sample.jpg" alt="public asset" width="256" />
+</body>
+</html>
