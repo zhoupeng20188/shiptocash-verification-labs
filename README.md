@@ -8,6 +8,7 @@ These are synthetic teaching projects created with AI assistance and executed lo
 
 - [`payment-delivery-lab/`](payment-delivery-lab/): a built Astro application demonstrating raw-body webhook verification, durable idempotency, refunds, signed private downloads, and the failure of a signed redirect to a public URL.
 - [`astro-image-path-lab/`](astro-image-path-lab/): two local static Astro builds under different `base` settings, showing where optimized images are emitted and why a `public/` asset string keeps its literal path on a subpath deploy.
+- [`workers-redirects-lab/`](workers-redirects-lab/): extracts Cloudflare's `_redirects` parser from a pinned Wrangler bundle and records how a wildcard or placeholder early in the file pushes later exact rules into the 100-rule dynamic budget, dropping the tail.
 
 The lab pins its own runtime and framework. The website's dependencies are separate; a successful run applies only to the versions and scenarios in the evidence.
 
@@ -30,6 +31,7 @@ Read the [lab README](payment-delivery-lab/README.md) for interactive commands a
 - [Verify Lemon Squeezy webhooks in Astro](https://shiptocash.com/payments/lemon-squeezy-webhook-signature-astro/)
 - [Deliver downloads after payment](https://shiptocash.com/payments/send-download-link-after-payment-no-backend/)
 - [Astro images work locally but 404 in production](https://shiptocash.com/deploy/astro-images-not-loading-after-deploy/)
+- [Cloudflare Workers `_redirects` not working](https://shiptocash.com/deploy/cloudflare-workers-redirects-not-working/)
 
 ## Reuse
 

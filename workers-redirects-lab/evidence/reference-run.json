@@ -1,0 +1,289 @@
+{
+  "capturedAt": "2026-12-19T04:08:37.618Z",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "darwin x64",
+    "wrangler": "4.86.0",
+    "parserSource": {
+      "cliPath": "node_modules/wrangler/wrangler-dist/cli.js",
+      "cliSha256": "71ffe53e2695afab57843d973973fa116c6fca6b9e293375a0a3c6951ddcd198",
+      "blockStartLine": 62113,
+      "blockEndLine": 62475,
+      "blockCharacters": 11398
+    },
+    "limits": {
+      "static": 2000,
+      "dynamic": 100
+    },
+    "wranglerCliSha256": "71ffe53e2695afab57843d973973fa116c6fca6b9e293375a0a3c6951ddcd198"
+  },
+  "scope": "Parser stage only, using parseRedirects() extracted verbatim from the pinned Wrangler bundle. No workerd runtime, HTTP server, or Cloudflare deploy is started by this script.",
+  "scenarios": [
+    {
+      "id": "static-first-baseline",
+      "title": "A static-first file with a few exact and dynamic rules keeps all of them",
+      "inputLines": 3,
+      "inputPreview": [
+        "/old /about/ 301",
+        "/blog/* /articles/:splat 302",
+        "/legacy/:slug /guides/:slug 301"
+      ],
+      "observed": {
+        "validCount": 3,
+        "firstRule": {
+          "from": "/old",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 1
+        },
+        "lastRule": {
+          "from": "/legacy/:slug",
+          "to": "/guides/:slug",
+          "status": 301,
+          "lineNumber": 3
+        },
+        "checkedPathPresent": true,
+        "invalid": []
+      },
+      "expected": [
+        "3 valid rules",
+        "no invalid rules"
+      ],
+      "pass": true,
+      "explanation": "Baseline: order is static first, then dynamic. All three rules parse."
+    },
+    {
+      "id": "wildcard-first-100-exact",
+      "title": "A wildcard on line 1 followed by 100 exact rules drops the last exact rule",
+      "inputLines": 101,
+      "inputPreview": [
+        "/blog/* /articles/:splat 302",
+        "/old-1 /about/ 301",
+        "... 98 more ...",
+        "/old-100 /about/ 301"
+      ],
+      "observed": {
+        "validCount": 100,
+        "firstRule": {
+          "from": "/blog/*",
+          "to": "/articles/:splat",
+          "status": 302,
+          "lineNumber": 1
+        },
+        "lastRule": {
+          "from": "/old-99",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 100
+        },
+        "checkedPathPresent": true,
+        "invalid": [
+          {
+            "message": "Maximum number of dynamic rules supported is 100. Skipping remaining 2 lines of file."
+          }
+        ]
+      },
+      "expected": [
+        "100 valid rules (1 wildcard + 99 exact)",
+        "/old-99 is accepted",
+        "/old-100 is dropped",
+        "invalid entry reports the dynamic limit and remaining lines"
+      ],
+      "pass": true,
+      "explanation": "The wildcard counts as dynamic rule 1 and flips canCreateStaticRule to false. Every later exact rule is counted as dynamic. Rule 101 breaks the loop."
+    },
+    {
+      "id": "static-first-100-exact",
+      "title": "The same 100 exact rules placed before the wildcard all survive",
+      "inputLines": 101,
+      "inputPreview": [
+        "/old-1 /about/ 301",
+        "/old-2 /about/ 301",
+        "... 98 more ...",
+        "/blog/* /articles/:splat 302"
+      ],
+      "observed": {
+        "validCount": 101,
+        "firstRule": {
+          "from": "/old-1",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 1
+        },
+        "lastRule": {
+          "from": "/blog/*",
+          "to": "/articles/:splat",
+          "status": 302,
+          "lineNumber": 101
+        },
+        "checkedPathPresent": true,
+        "invalid": []
+      },
+      "expected": [
+        "101 valid rules",
+        "/old-100 is accepted",
+        "no invalid rules"
+      ],
+      "pass": true,
+      "explanation": "While canCreateStaticRule is still true, exact rules use the 2,000 static budget. The trailing wildcard then uses one of the 100 dynamic slots."
+    },
+    {
+      "id": "placeholder-first-100-exact",
+      "title": "A placeholder on line 1 also pushes later exact rules into the dynamic budget",
+      "inputLines": 101,
+      "inputPreview": [
+        "/products/:slug /items/:slug 301",
+        "/old-1 /about/ 301",
+        "... 98 more ...",
+        "/old-100 /about/ 301"
+      ],
+      "observed": {
+        "validCount": 100,
+        "firstRule": {
+          "from": "/products/:slug",
+          "to": "/items/:slug",
+          "status": 301,
+          "lineNumber": 1
+        },
+        "lastRule": {
+          "from": "/old-99",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 100
+        },
+        "checkedPathPresent": true,
+        "invalid": [
+          {
+            "message": "Maximum number of dynamic rules supported is 100. Skipping remaining 2 lines of file."
+          }
+        ]
+      },
+      "expected": [
+        "100 valid rules",
+        "/old-99 is accepted",
+        "/old-100 is dropped",
+        "invalid entry reports the dynamic limit"
+      ],
+      "pass": true,
+      "explanation": "Placeholders (:slug) count as dynamic rules exactly like splats (*). One placeholder on line 1 collapses the static budget for everything below it."
+    },
+    {
+      "id": "static-limit-2001",
+      "title": "A file with 2001 exact rules and no dynamic rules keeps 2000",
+      "inputLines": 2001,
+      "inputPreview": [
+        "/p-1 /about/ 301",
+        "/p-2 /about/ 301",
+        "... 1998 more ...",
+        "/p-2001 /about/ 301"
+      ],
+      "observed": {
+        "validCount": 2000,
+        "firstRule": {
+          "from": "/p-1",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 1
+        },
+        "lastRule": {
+          "from": "/p-2000",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 2000
+        },
+        "checkedPathPresent": true,
+        "invalid": [
+          {
+            "message": "Maximum number of static rules supported is 2000. Skipping line."
+          }
+        ]
+      },
+      "expected": [
+        "2000 valid rules",
+        "/p-2000 is accepted",
+        "/p-2001 is dropped",
+        "invalid entry reports the static limit of 2000"
+      ],
+      "pass": true,
+      "explanation": "The 2,000 static limit applies only while no splat or placeholder has appeared."
+    },
+    {
+      "id": "duplicate-status-and-default",
+      "title": "Duplicate paths and unsupported status codes are ignored; an omitted status becomes 302",
+      "inputLines": 4,
+      "inputPreview": [
+        "/dup /about/ 301",
+        "/dup /about/ 302",
+        "/bad /about/ 418",
+        "/default /about/"
+      ],
+      "observed": {
+        "validCount": 2,
+        "firstRule": {
+          "from": "/dup",
+          "to": "/about/",
+          "status": 301,
+          "lineNumber": 1
+        },
+        "lastRule": {
+          "from": "/default",
+          "to": "/about/",
+          "status": 302,
+          "lineNumber": 4
+        },
+        "checkedPathPresent": true,
+        "invalid": [
+          {
+            "line": "/dup /about/ 302",
+            "lineNumber": 2,
+            "message": "Ignoring duplicate rule for path /dup."
+          },
+          {
+            "line": "/bad /about/ 418",
+            "lineNumber": 3,
+            "message": "Valid status codes are 200, 301, 302 (default), 303, 307, or 308. Got 418."
+          }
+        ]
+      },
+      "expected": [
+        "2 valid rules",
+        "/dup keeps the first rule with status 301",
+        "/bad (418) is rejected",
+        "/default gets status 302",
+        "invalid entries mention duplicate and valid status codes"
+      ],
+      "pass": true,
+      "explanation": "The first rule for a path wins; a second rule for the same path is ignored. Supported codes are 200, 301, 302, 303, 307 and 308; the default is 302."
+    }
+  ],
+  "checks": [
+    {
+      "id": "static-first-baseline",
+      "pass": true
+    },
+    {
+      "id": "wildcard-first-100-exact",
+      "pass": true
+    },
+    {
+      "id": "static-first-100-exact",
+      "pass": true
+    },
+    {
+      "id": "placeholder-first-100-exact",
+      "pass": true
+    },
+    {
+      "id": "static-limit-2001",
+      "pass": true
+    },
+    {
+      "id": "duplicate-status-and-default",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "allPassed": true,
+  "sourceRunCapturedAt": "2026-12-19T04:08:24.518Z"
+}

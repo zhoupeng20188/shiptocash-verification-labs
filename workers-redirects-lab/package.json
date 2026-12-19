@@ -1,0 +1,14 @@
+{
+  "name": "workers-redirects-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extracts the _redirects parser from a pinned Wrangler release and records how rule order changes which rules survive.",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "evidence:capture": "node scripts/capture-evidence.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.86.0"
+  }
+}
