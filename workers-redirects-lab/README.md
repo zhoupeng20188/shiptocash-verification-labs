@@ -33,7 +33,7 @@ The fresh run is separate from the committed [`evidence/reference-run.json`](evi
 
 | id | input | expected |
 |---|---|---|
-| `static-first-baseline` | 2 exact rules, then 1 splat and 1 placeholder | 3 valid, 0 invalid |
+| `static-first-baseline` | 1 exact rule, then 1 splat and 1 placeholder | 3 valid, 0 invalid |
 | `wildcard-first-100-exact` | 1 splat on line 1, then 100 exact rules | 100 valid (splat + 99 exact); exact rule #100 dropped |
 | `static-first-100-exact` | the same 100 exact rules, then the splat | 101 valid, 0 invalid |
 | `placeholder-first-100-exact` | 1 placeholder on line 1, then 100 exact rules | 100 valid (placeholder + 99 exact); exact rule #100 dropped |
